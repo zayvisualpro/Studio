@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Syne', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom 5-Color Artistic Palette */
+  --color-gold: #FFBC42;
+  --color-berry: #8F2D56;
+  --color-scarlet: #FF3B1F;
+  --color-teal: #218380;
+  --color-frosted: #73D2DE;
+
+  /* Darkroom & Archival Neutrals */
+  --color-obsidian: #080709;
+  --color-darkroom: #110E12;
+  --color-paper: #E4ECE5;
+  --color-ink: #0C0A0D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    background-color: var(--color-obsidian);
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: #E4ECE5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom Cinema Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 210, 222, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF3B1F;
+}
+
+/* 5-Color SMPTE Calibration Bar */
+.palette-bar {
+  background: linear-gradient(
+    90deg,
+    #FFBC42 0%,
+    #FFBC42 20%,
+    #8F2D56 20%,
+    #8F2D56 40%,
+    #FF3B1F 40%,
+    #FF3B1F 60%,
+    #218380 60%,
+    #218380 80%,
+    #73D2DE 80%,
+    #73D2DE 100%
+  );
+}
+
+/* Subtle 35mm Analog Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.036;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 35mm Film Sprocket Perforation Strip */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    rgba(255, 188, 66, 0.34) 10px,
+    rgba(255, 188, 66, 0.34) 22px,
+    transparent 22px,
+    transparent 34px
+  );
+  background-size: 34px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Archival Print Paper Fine Texture */
+.paper-grain {
+  background-color: #E4ECE5;
+  background-image: radial-gradient(rgba(143, 45, 86, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial Hairline Frame (Chic Brutalism) */
+.editorial-frame {
+  position: relative;
+  background: #100D11;
+  border: 1px solid rgba(228, 236, 229, 0.13);
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-frame:hover {
+  border-color: rgba(255, 188, 66, 0.65);
+}
+
+/* Outlined Display Stroke Text */
+.text-stroke-frosted {
+  color: transparent;
+  -webkit-text-stroke: 1.3px #73D2DE;
+}
+
+.text-stroke-gold {
+  color: transparent;
+  -webkit-text-stroke: 1.3px #FFBC42;
+}
+
+/* NLE Playhead Pentagonal Head */
+.clip-playhead {
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+}
+
+/* Slow Rotating Circular Showreel Stamp */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+/* Shimmer sweep */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Smooth Modal & Card Appearances */
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-appear {
+  animation: cardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll Reveal */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite Kinetic Filmstrip & Poster Ribbon Marquees */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex !important;
+  width: max-content !important;
+  animation: marqueeLeft 62s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex !important;
+  width: max-content !important;
+  animation: marqueeRight 70s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+  will-change: transform;
+}
+
+/* Hide default cursor on fine pointers only when custom cinema cursor active */
+@media (hover: hover) and (pointer: fine) {
+  .cinema-cursor-active,
+  .cinema-cursor-active a,
+  .cinema-cursor-active button,
+  .cinema-cursor-active [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-ticker,
+  .animate-spin-slow,
+  .animate-shimmer {
+    animation: none !important;
+  }
+
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

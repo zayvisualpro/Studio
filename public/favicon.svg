@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="10" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <!-- Darkroom Obsidian Canvas -->
+    <rect width="64" height="64" fill="#080709" />
+    <rect x="0" y="9" width="32" height="55" fill="#8F2D56" fill-opacity="0.18" />
+    <rect x="32" y="9" width="32" height="55" fill="#218380" fill-opacity="0.16" />
+
+    <!-- 5-Color SMPTE Calibration Bar -->
+    <rect x="0" y="0" width="12.8" height="9" fill="#FFBC42" />
+    <rect x="12.8" y="0" width="12.8" height="9" fill="#8F2D56" />
+    <rect x="25.6" y="0" width="12.8" height="9" fill="#FF3B1F" />
+    <rect x="38.4" y="0" width="12.8" height="9" fill="#218380" />
+    <rect x="51.2" y="0" width="12.8" height="9" fill="#73D2DE" />
+
+    <!-- Geometric Z (#E4ECE5) -->
+    <path
+      fill="#E4ECE5"
+      d="M8.5 21 H31 V26.3 L16.2 45.7 H31.2 V51 H8.2 V45.7 L23 26.3 H8.5 Z"
+    />
+
+    <!-- Geometric V (#FFBC42) -->
+    <path
+      fill="#FFBC42"
+      d="M33.2 21 H39.8 L45.4 42.4 L51 21 H57.5 L48.8 51 H42 Z"
+    />
+
+    <!-- NLE Playhead Track -->
+    <rect x="8.5" y="55" width="48" height="2.4" fill="#218380" />
+    <rect x="8.5" y="55" width="24" height="2.4" fill="#FF3B1F" />
+    <polygon points="32.5,52.6 35.8,56.2 32.5,59.8" fill="#73D2DE" />
+  </g>
+
+  <rect x="1" y="1" width="62" height="62" rx="9" stroke="#E4ECE5" stroke-opacity="0.2" stroke-width="1.5" />
+</svg>
